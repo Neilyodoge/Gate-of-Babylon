@@ -1,10 +1,12 @@
 # Gate of Babylon
 
-Unity URP (2022.3) 个人学习项目，包含两大部分：**Roguelike ARPG 游戏《仙途梦境》** 和 **渲染技术学习实践**。
+Unity URP (2022.3) 个人学习项目，聚焦 **渲染技术学习实践**。
 
 - **Unity 版本**：2022.3.62f3c1
 - **渲染管线**：Universal Render Pipeline (URP)
 - **URP 源码**：项目内嵌 URP / SRP Core 源码（含自定义修改，位于 `Packages/` 目录）
+
+> 早期附带的 Roguelike 游戏 Demo（`Assets/1Game/`）与游戏策划文档（`docs/`）已移除，需要时可在 git 历史中追溯。
 
 ---
 
@@ -13,7 +15,6 @@ Unity URP (2022.3) 个人学习项目，包含两大部分：**Roguelike ARPG �
 ```
 Babylon/
 ├── Assets/
-│   ├── 1Game/                  # 🎮 游戏《仙途梦境》（代码 & 资源）
 │   ├── PostProcess/            # 🖼️ 后处理 RenderFeature（NPR Diffusion / Toon Outline）
 │   ├── Effect/                 # 🎨 渲染效果（PBRToon 卡通渲染 / VFX Water）
 │   ├── Shader/                 # ✏️ 自定义 Shader（Lit_BentNormal）
@@ -26,20 +27,7 @@ Babylon/
 
 ---
 
-## 🎮 Part 1：游戏《仙途梦境》
-
-> **类型**：Roguelike Top-down 3D ARPG
-> **代码目录**：`Assets/1Game/`
-
-纯代码驱动的 Roguelike 游戏 Demo，所有场景、UI、敌人均在运行时动态生成。
-
-**核心系统**：玩家（三段连招 / 闪避无敌帧）、战斗（属性分层 / 暴击 / 灼烧 DoT / 顿帧）、灵物（数据驱动 / 叠加 / 质变）、功法技能（范围 / 投射物 / 位移 / 增益）、Synergy 联动、5 种敌人 AI、房间系统（战斗 / 商店 / 休息 / 宝箱 / Boss）、6 层境界推进、完整 UI 系统、运行时 Debug 控制台。
-
-📖 **详细文档**：[仙途梦境文档索引](Babylon/Assets/1Game/Docs/README.md)
-
----
-
-## 🎨 Part 2：渲染学习
+## 🎨 渲染学习
 
 渲染技术的学习与实践，涵盖后处理、卡通渲染、Shader 开发和 Editor 工具。
 
