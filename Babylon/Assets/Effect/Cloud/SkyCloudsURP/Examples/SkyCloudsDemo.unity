@@ -979,7 +979,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _maskIndex: 1
   SkyCouldMaterials:
-  - {fileID: 2100000, guid: 7c3e7950b3ec11c4daa3b408dbb275bb, type: 2}
   - {fileID: 2100000, guid: 87047a5db84f44d479dbb94da4c1d217, type: 2}
   - {fileID: 2100000, guid: 6b5502d376d3f274abc6927d5ab28d4d, type: 2}
   - {fileID: 2100000, guid: 32b06ee158459e3449c919090eb79363, type: 2}

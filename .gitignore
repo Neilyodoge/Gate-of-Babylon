@@ -1,10 +1,36 @@
-# Added by code-review-graph
+# Unity 生成目录与 IDE 缓存
+Babylon/[Ll]ibrary/
+Babylon/[Tt]emp/
+Babylon/[Oo]bj/
+Babylon/[Bb]uild/
+Babylon/[Bb]uilds/
+Babylon/[Ll]ogs/
+Babylon/[Mm]emoryCaptures/
+Babylon/[Rr]ecordings/
+Babylon/.vs/
+Babylon/.vsconfig
+Babylon/*.csproj
+Babylon/*.sln
+Babylon/*.suo
+Babylon/*.tmp
+Babylon/*.user
+Babylon/*.userprefs
+Babylon/*.pidb
+Babylon/*.booproj
+Babylon/*.svd
+Babylon/*.pdb
+Babylon/*.mdb
+Babylon/*.opendb
+Babylon/*.VC.db
+Babylon/UserSettings/Search.index
+Babylon/UserSettings/Layouts/CurrentMaximizeLayout.dwlt
+
+# 工具 / 临时产物
 .code-review-graph/
+artifacts/
+__pycache__/
+*.pyc
 
 # 本地渲染截帧和安装包体积较大，不进入 Git 历史
 *.rdc
 *.apk
-
-# 超大分析压缩包仅保留在本地
-嗯之宝库/笔记/截帧分析/rdc/slg_rdc.zip
-嗯之宝库/笔记/截帧分析/无尽冬日渲染速览.zip

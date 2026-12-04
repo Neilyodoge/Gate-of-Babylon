@@ -20,9 +20,11 @@ namespace UnityMCP.Editor
         public string   Status          { get; set; } // Completed, Failed, TimedOut
         public long     ExecutionTimeMs { get; set; }
         public string   ErrorMessage    { get; set; }
+        public bool     CommandFailed   { get; set; }
+        public string DisplayStatus => CommandFailed ? "Command error" : Status;
 
-        // Target object tracking
-        public int    TargetInstanceId { get; set; } // 0 = no target
+        // Opaque decimal strings preserve Unity 6.5+ 64-bit identities and legacy numeric history IDs.
+        public string TargetInstanceId { get; set; }
         public string TargetPath       { get; set; }
         public string TargetType       { get; set; } // GameObject, Component, Asset, Script, Scene, etc.
 
@@ -31,6 +33,8 @@ namespace UnityMCP.Editor
 
         // Undo support
         public int UndoGroup { get; set; } = -1; // -1 = no undo available
+        public string UndoSessionId { get; set; }
+        public string UndoSignature { get; set; }
 
         /// <summary>
         /// Extract the category from an action name path (e.g. "gameobject/create" → "gameobject").
@@ -62,15 +66,12 @@ namespace UnityMCP.Editor
         {
             if (!(result is Dictionary<string, object> dict)) return;
 
-            // Instance ID
-            if (dict.TryGetValue("instanceId", out var idObj))
+            // Instance ID — stored verbatim as a string (lossless for 64-bit EntityIds)
+            if (dict.TryGetValue("instanceId", out var idObj) && idObj != null)
             {
-                if (idObj is int intId)
-                    TargetInstanceId = intId;
-                else if (idObj is long longId)
-                    TargetInstanceId = (int)longId;
-                else if (int.TryParse(idObj?.ToString(), out int parsed))
-                    TargetInstanceId = parsed;
+                string id = idObj.ToString();
+                if (!string.IsNullOrEmpty(id))
+                    TargetInstanceId = id;
             }
 
             // Path
@@ -88,6 +89,29 @@ namespace UnityMCP.Editor
             // Determine target type from category
             if (string.IsNullOrEmpty(TargetType))
                 TargetType = InferTargetType(Category);
+        }
+
+        // Queue callbacks may run off the editor thread. Copy small scalar metadata without retaining the result graph.
+        internal void CaptureTargetFromResult(object result)
+        {
+            if (!(result is Dictionary<string, object> values)) return;
+            var comparer = values.Comparer;
+            if (!ReferenceEquals(comparer, EqualityComparer<string>.Default)
+                && !ReferenceEquals(comparer, StringComparer.Ordinal)
+                && !ReferenceEquals(comparer, StringComparer.OrdinalIgnoreCase)) return;
+            TargetInstanceId = TargetValue(values, "instanceId");
+            TargetPath = TargetValue(values, "path") ?? TargetValue(values, "gameObjectPath") ?? TargetValue(values, "hierarchyPath");
+            if (string.IsNullOrEmpty(TargetPath)) TargetPath = TargetValue(values, "name");
+            TargetType = InferTargetType(Category);
+        }
+
+        private static string TargetValue(Dictionary<string, object> values, string key)
+        {
+            if (!values.TryGetValue(key, out var value) || value == null) return null;
+            string text = value as string;
+            if (text == null && (value.GetType().IsPrimitive || value is decimal))
+                text = Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
+            return text == null || text.Length <= 4096 ? text : text.Substring(0, 4096);
         }
 
         private static string InferTargetType(string category)
@@ -119,12 +143,12 @@ namespace UnityMCP.Editor
             sb.AppendLine($"Action: {ActionName}");
             sb.AppendLine($"Agent: {AgentId}");
             sb.AppendLine($"Time: {Timestamp:yyyy-MM-dd HH:mm:ss}");
-            sb.AppendLine($"Status: {Status}");
+            sb.AppendLine($"Status: {DisplayStatus}");
             sb.AppendLine($"Duration: {ExecutionTimeMs}ms");
 
             if (!string.IsNullOrEmpty(TargetPath))
                 sb.AppendLine($"Target: {TargetPath}");
-            if (TargetInstanceId != 0)
+            if (!string.IsNullOrEmpty(TargetInstanceId))
                 sb.AppendLine($"InstanceId: {TargetInstanceId}");
             if (!string.IsNullOrEmpty(ErrorMessage))
                 sb.AppendLine($"Error: {ErrorMessage}");
@@ -152,9 +176,10 @@ namespace UnityMCP.Editor
                 { "actionName",       ActionName ?? "" },
                 { "category",         Category ?? "" },
                 { "status",           Status ?? "" },
+                { "commandFailed",    CommandFailed },
                 { "executionTimeMs",  ExecutionTimeMs },
                 { "errorMessage",     ErrorMessage ?? "" },
-                { "targetInstanceId", TargetInstanceId },
+                { "targetInstanceId", TargetInstanceId ?? "" },
                 { "targetPath",       TargetPath ?? "" },
                 { "targetType",       TargetType ?? "" },
                 { "undoGroup",        UndoGroup },

@@ -5,7 +5,7 @@
             "title": "Tools",
             "comment": "",
             "titleColor": {
-                "r": 0.49512985348701479,
+                "r": 0.49512985348701477,
                 "g": 1.0,
                 "b": 0.3999999761581421,
                 "a": 1.0
@@ -13,20 +13,6 @@
             "shortcutSlot": 0,
             "createdTimeStamp": 1781578075017,
             "modifiedTimeStamp": 1781578075017
-        },
-        {
-            "guid": "3c474f0e8acd4da45a0b2167e3796bbd",
-            "title": "真得给咕佬磕一个了",
-            "comment": "",
-            "titleColor": {
-                "r": 1.0,
-                "g": 0.3999999761581421,
-                "b": 0.8368141055107117,
-                "a": 1.0
-            },
-            "shortcutSlot": 0,
-            "createdTimeStamp": 1781591922957,
-            "modifiedTimeStamp": 1781591922957
         },
         {
             "guid": "f8c8a74eaf767934dad9476e91aaa886",
@@ -99,20 +85,6 @@
             "modifiedTimeStamp": 1781594101540
         },
         {
-            "guid": "5a537b6871c29a64594833b6a6fa4760",
-            "title": "1GameStart",
-            "comment": "",
-            "titleColor": {
-                "r": 1.0,
-                "g": 0.4573759436607361,
-                "b": 0.09119486808776856,
-                "a": 1.0
-            },
-            "shortcutSlot": 0,
-            "createdTimeStamp": 1781607071685,
-            "modifiedTimeStamp": 1781607071685
-        },
-        {
             "guid": "976bea80520b6a24382fc3c3264143cd",
             "title": "烘焙设置",
             "comment": "",
@@ -153,34 +125,6 @@
             "shortcutSlot": 0,
             "createdTimeStamp": 1785396681002,
             "modifiedTimeStamp": 1785396681002
-        },
-        {
-            "guid": "55c4aee04d3a32e4c8adef17fca52b43",
-            "title": "1关卡",
-            "comment": "",
-            "titleColor": {
-                "r": 0.3339685797691345,
-                "g": 0.8619999885559082,
-                "b": 0.649884819984436,
-                "a": 1.0
-            },
-            "shortcutSlot": 0,
-            "createdTimeStamp": 1785829805241,
-            "modifiedTimeStamp": 1785829813081
-        },
-        {
-            "guid": "5884b10e2066a494391587de2d09099f",
-            "title": "Game资源包",
-            "comment": "",
-            "titleColor": {
-                "r": 0.7861634492874146,
-                "g": 0.46230360865592959,
-                "b": 0.7266121506690979,
-                "a": 1.0
-            },
-            "shortcutSlot": 0,
-            "createdTimeStamp": 1788942165108,
-            "modifiedTimeStamp": 1788942165108
         }
     ]
 }
